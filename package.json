@@ -17,6 +17,11 @@
     "test": "npm run test:shared && npm run test:backend",
     "seed": "npm --workspace=backend run seed",
     "dev:backend": "npm --workspace=backend run dev",
-    "dev:frontend": "npm --workspace=frontend run start"
+    "dev:frontend": "npm --workspace=frontend run start",
+    "dev": "npm run build:shared && npm run build:frontend && npm --workspace=backend run dev",
+    "start": "npm --workspace=backend run start"
+  },
+  "overrides": {
+    "typescript": "5.5.4"
   }
 }

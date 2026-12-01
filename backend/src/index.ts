@@ -27,8 +27,8 @@ async function main() {
   const server = http.createServer(app);
   broadcaster.attach(server);
 
-  server.listen(port, () => {
-    console.log(`[server] Theatre Broker API + WS listening on http://localhost:${port}`);
+  server.listen(port, '0.0.0.0', () => {
+    console.log(`[server] Theatre Broker API + WS listening on http://0.0.0.0:${port}`);
   });
 }
 

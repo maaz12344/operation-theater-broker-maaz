@@ -338,12 +338,13 @@ test('10. Edge Case 6: bumped booking with no valid slot in 72h goes to NEEDS_MA
 
   // Fill SURG-MEHTA + KIT-A continuously for the next 73 hours with URGENT bookings on OT-2
   const cols = getCollections(db);
-  const startBase = Date.parse('2026-12-01T09:00:00.000Z');
-  for (let h = 0; h < 74; h += 2) {
-    const s = new Date(startBase + h * 3600_000).toISOString();
-    const e = new Date(startBase + (h + 1.5) * 3600_000).toISOString();
-    await req('POST', '/api/bookings', {
-      procedure: `Blocker ${h}`,
+  const startBase = Date.parse('2026-12-01T09:45:00.000Z');
+  for (let i = 0; i * 2.25 < 73; i++) {
+    const offsetMs = i * 135 * 60_000; // 90m surgery + 45m Kit A turnover = 135m
+    const s = new Date(startBase + offsetMs).toISOString();
+    const e = new Date(startBase + offsetMs + 90 * 60_000).toISOString();
+    const blockerRes = await req('POST', '/api/bookings', {
+      procedure: `Blocker ${i}`,
       priority: 'URGENT',
       startUtc: s,
       endUtc: e,
@@ -354,6 +355,7 @@ test('10. Edge Case 6: bumped booking with no valid slot in 72h goes to NEEDS_MA
         equipmentId: 'KIT-A',
       },
     });
+    assert.equal(blockerRes.status, 201);
   }
 
   // Now Emergency bumps Elective Trapped -> no 72h slot -> NEEDS_MANUAL_ACTION
