@@ -109,14 +109,20 @@ export async function connectToMongo(uriOverride?: string): Promise<{ client: Mo
   }
 
   try {
-    const client = new MongoClient(uri, { serverSelectionTimeoutMS: 3000 });
+    const timeoutMs = process.env.MONGO_URI ? 10000 : 3000;
+    const client = new MongoClient(uri, { serverSelectionTimeoutMS: timeoutMs });
     await client.connect();
     const db = client.db();
     await ensureIndexes(db);
+    console.log('[db] Connected to MongoDB.');
     return { client, db };
   } catch (err) {
     if (process.env.ALLOW_MEMORY_FALLBACK !== 'false') {
-      console.warn('[db] Local MongoDB not reachable, starting standalone mongodb-memory-server...');
+      console.warn(
+        '[db] MongoDB not reachable (' +
+          (err instanceof Error ? err.message : String(err)) +
+          '), starting standalone mongodb-memory-server...'
+      );
       const { MongoMemoryServer } = await import('mongodb-memory-server');
       memoryServer = await MongoMemoryServer.create();
       const client = new MongoClient(memoryServer.getUri());

@@ -1,8 +1,13 @@
+import dotenv from 'dotenv';
+import path from 'node:path';
 import { Db } from 'mongodb';
 import { getHospitalDateString, hospitalLocalToUtcMs, Resource } from '@theatre-broker/shared';
 import { createBooking, createHold } from './broker';
 import { closeMongo, connectToMongo, getCollections } from './db';
 import { LiveBroadcaster } from './ws';
+
+dotenv.config({ path: path.resolve(__dirname, '../../.env') });
+dotenv.config();
 
 export const DEFAULT_RESOURCES: Resource[] = [
   { id: 'OT-1', name: 'OT-1', subtitle: 'Main Ortho & General', type: 'THEATRE', turnoverMinutes: 30 },

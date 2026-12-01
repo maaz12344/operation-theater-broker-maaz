@@ -1,5 +1,10 @@
-import 'dotenv/config';
+import dotenv from 'dotenv';
+import path from 'node:path';
 import http from 'node:http';
+
+dotenv.config({ path: path.resolve(__dirname, '../../.env') });
+dotenv.config();
+
 import { createApp } from './app';
 import { connectToMongo, getCollections, recoverPendingOperations } from './db';
 import { ensureResourcesSeeded, seedDatabase } from './seed';
