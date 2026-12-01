@@ -1,0 +1,22 @@
+{
+  "name": "theatre-broker",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "packages/shared",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "build:shared": "npm --workspace=@theatre-broker/shared run build",
+    "build:backend": "npm --workspace=backend run build",
+    "build:frontend": "npm --workspace=frontend run build",
+    "build": "npm run build:shared && npm run build:backend && npm run build:frontend",
+    "test:shared": "npm --workspace=@theatre-broker/shared test",
+    "test:backend": "npm --workspace=backend test",
+    "test": "npm run test:shared && npm run test:backend",
+    "seed": "npm --workspace=backend run seed",
+    "dev:backend": "npm --workspace=backend run dev",
+    "dev:frontend": "npm --workspace=frontend run start"
+  }
+}
