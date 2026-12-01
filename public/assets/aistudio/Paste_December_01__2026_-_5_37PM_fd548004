@@ -1,0 +1,265 @@
+
+PS C:\Users\Brain inventory\Documents\My personal project\Operating Theatre project angular> npm run dev
+
+> theatre-broker@1.0.0 dev
+> npm run build:shared && npm run build:frontend && npm --workspace=backend run dev
+
+
+> theatre-broker@1.0.0 build:shared
+> npm --workspace=@theatre-broker/shared run build
+
+
+> @theatre-broker/shared@1.0.0 build
+> tsc
+
+
+> theatre-broker@1.0.0 build:frontend
+> npm --workspace=frontend run build
+
+
+> frontend@1.0.0 build
+> ng build
+
+Application bundle generation failed. [14.508 seconds]
+
+X [ERROR] TS2345: Argument of type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Observable").Observable<import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/packages/shared/dist/types").Resource[]>' is not assignable to parameter of type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Observable").Observable<import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/packages/shared/dist/types").Resource[]>'.
+  Types of property 'source' are incompatible.
+    Type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Observable").Observable<any> | undefined' is not assignable to type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Observable").Observable<any> | undefined'.
+      Type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Observable").Observable<any>' is not assignable to type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Observable").Observable<any>'.
+        Types of property 'operator' are incompatible.
+          Type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Operator").Operator<any, any> | undefined' is not assignable to type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Operator").Operator<any, any> | undefined'.
+            Type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Operator").Operator<any, any>' is not assignable to type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Operator").Operator<any, any>'.
+              Types of property 'call' are incompatible.
+                Type '(subscriber: import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Subscriber").Subscriber<any>, source: any) => import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/typ...' is not assignable to type '(subscriber: import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Subscriber").Subscriber<any>, source: any) => import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_mod...'.
+                  Types of parameters 'subscriber' and 'subscriber' are incompatible.
+                    Type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Subscriber").Subscriber<any>' is not assignable to type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Subscriber").Subscriber<any>'.
+                      Property 'isStopped' is protected but type 'Subscriber<T>' is not a class derived from 'Subscriber<T>'. [plugin angular-compiler]
+
+    src/app/services/broker-state.service.ts:99:23:
+      99 │         firstValueFrom(this.http.get<Resource[]>('/api/resources')),
+         ╵                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2345: Argument of type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Observable").Observable<{ bookings: import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/packages/shared/dist/types").Booking[]; ledgerSeq...' is not assignable to parameter of type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Observable").Observable<{ bookings: import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/packages/shared/dist/types").Booking[]; ...'.
+  Types of property 'source' are incompatible.
+    Type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Observable").Observable<any> | undefined' is not assignable to type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Observable").Observable<any> | undefined'. [plugin angular-compiler]
+
+    src/app/services/broker-state.service.ts:101:10:
+      101 │           this.http.get<{ bookings: Booking[]; ledgerSeq: number ...
+          ╵           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2345: Argument of type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Observable").Observable<{ events: import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/packages/shared/dist/types").AuditEvent[]; ledgerSe...' is not assignable to parameter of type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Observable").Observable<{ events: import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/packages/shared/dist/types").AuditEvent[];...'.
+  Types of property 'source' are incompatible.
+    Type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Observable").Observable<any> | undefined' is not assignable to type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Observable").Observable<any> | undefined'. [plugin angular-compiler]
+
+    src/app/services/broker-state.service.ts:104:10:
+      104 │           this.http.get<{ events: AuditEvent[]; ledgerSeq: number...
+          ╵           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2345: Argument of type 'unknown' is not assignable to parameter of type 'Resource[]'. [plugin angular-compiler]
+
+    src/app/services/broker-state.service.ts:109:25:
+      109 │       this.resources.set(resources);
+          ╵                          ~~~~~~~~~
+
+
+X [ERROR] TS18046: 'bookingsRes' is of type 'unknown'. [plugin angular-compiler]
+
+    src/app/services/broker-state.service.ts:110:24:
+      110 │       this.bookings.set(bookingsRes.bookings);
+          ╵                         ~~~~~~~~~~~
+
+
+X [ERROR] TS18046: 'auditRes' is of type 'unknown'. [plugin angular-compiler]
+
+    src/app/services/broker-state.service.ts:111:27:
+      111 │       this.auditEvents.set(auditRes.events);
+          ╵                            ~~~~~~~~
+
+
+X [ERROR] TS18046: 'bookingsRes' is of type 'unknown'. [plugin angular-compiler]
+
+    src/app/services/broker-state.service.ts:112:34:
+      112 │ ...is.ledgerSeq.set(Math.max(bookingsRes.ledgerSeq, auditRes.ledg...
+          ╵                              ~~~~~~~~~~~
+
+
+X [ERROR] TS18046: 'auditRes' is of type 'unknown'. [plugin angular-compiler]
+
+    src/app/services/broker-state.service.ts:112:57:
+      112 │ ...dgerSeq.set(Math.max(bookingsRes.ledgerSeq, auditRes.ledgerSeq));
+          ╵                                                ~~~~~~~~
+
+
+X [ERROR] TS2345: Argument of type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Observable").Observable<{ booking?: import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/packages/shared/dist/types").Booking | undefined;...' is not assignable to parameter of type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Observable").Observable<{ booking?: import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/packages/shared/dist/types").Booking | u...'.
+  Types of property 'source' are incompatible.
+    Type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Observable").Observable<any> | undefined' is not assignable to type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Observable").Observable<any> | undefined'. [plugin angular-compiler]
+
+    src/app/services/broker-state.service.ts:187:6:
+      187 │       this.http.post<{ booking?: Booking; plan?: CascadePlan; led...
+          ╵       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2322: Type 'unknown' is not assignable to type '{ booking?: Booking | undefined; plan?: CascadePlan | undefined; ledgerSeq: number; }'. [plugin angular-compiler]
+
+    src/app/services/broker-state.service.ts:193:4:
+      193 │     return res;
+          ╵     ~~~~~~
+
+
+X [ERROR] TS2345: Argument of type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Observable").Observable<{ plan: import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/packages/shared/dist/types").CascadePlan; ledgerSeq: ...' is not assignable to parameter of type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Observable").Observable<{ plan: import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/packages/shared/dist/types").CascadePlan; le...'.
+  Types of property 'source' are incompatible.
+    Type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Observable").Observable<any> | undefined' is not assignable to type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Observable").Observable<any> | undefined'. [plugin angular-compiler]
+
+    src/app/services/broker-state.service.ts:204:6:
+      204 │       this.http.post<{ plan: CascadePlan; ledgerSeq: number }>(
+          ╵       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2345: Argument of type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Observable").Observable<{ booking: import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/packages/shared/dist/types").Booking; ledgerSeq: n...' is not assignable to parameter of type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Observable").Observable<{ booking: import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/packages/shared/dist/types").Booking; led...'.
+  Types of property 'source' are incompatible.
+    Type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Observable").Observable<any> | undefined' is not assignable to type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Observable").Observable<any> | undefined'. [plugin angular-compiler]
+
+    src/app/services/broker-state.service.ts:216:6:
+      216 │       this.http.patch<{ booking: Booking; ledgerSeq: number }>(
+          ╵       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2322: Type 'unknown' is not assignable to type '{ booking: Booking; ledgerSeq: number; }'. [plugin angular-compiler]
+
+    src/app/services/broker-state.service.ts:224:4:
+      224 │     return res;
+          ╵     ~~~~~~
+
+
+X [ERROR] TS2345: Argument of type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Observable").Observable<{ booking: import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/packages/shared/dist/types").Booking; ledgerSeq: n...' is not assignable to parameter of type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Observable").Observable<{ booking: import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/packages/shared/dist/types").Booking; led...'.
+  Types of property 'source' are incompatible.
+    Type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Observable").Observable<any> | undefined' is not assignable to type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Observable").Observable<any> | undefined'. [plugin angular-compiler]
+
+    src/app/services/broker-state.service.ts:231:6:
+      231 │       this.http.post<{ booking: Booking; ledgerSeq: number }>(
+          ╵       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2322: Type 'unknown' is not assignable to type '{ booking: Booking; ledgerSeq: number; }'. [plugin angular-compiler]
+
+    src/app/services/broker-state.service.ts:237:4:
+      237 │     return res;
+          ╵     ~~~~~~
+
+
+X [ERROR] TS2345: Argument of type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Observable").Observable<{ booking: import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/packages/shared/dist/types").Booking; ledgerSeq: n...' is not assignable to parameter of type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Observable").Observable<{ booking: import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/packages/shared/dist/types").Booking; led...'.
+  Types of property 'source' are incompatible.
+    Type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Observable").Observable<any> | undefined' is not assignable to type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Observable").Observable<any> | undefined'. [plugin angular-compiler]
+
+    src/app/services/broker-state.service.ts:248:6:
+      248 │       this.http.post<{ booking: Booking; ledgerSeq: number }>('/a...
+          ╵       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2322: Type 'unknown' is not assignable to type '{ booking: Booking; ledgerSeq: number; }'. [plugin angular-compiler]
+
+    src/app/services/broker-state.service.ts:251:4:
+      251 │     return res;
+          ╵     ~~~~~~
+
+
+X [ERROR] TS2345: Argument of type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Observable").Observable<{ booking: import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/packages/shared/dist/types").Booking; ledgerSeq: n...' is not assignable to parameter of type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Observable").Observable<{ booking: import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/packages/shared/dist/types").Booking; led...'.
+  Types of property 'source' are incompatible.
+    Type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Observable").Observable<any> | undefined' is not assignable to type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Observable").Observable<any> | undefined'. [plugin angular-compiler]
+
+    src/app/services/broker-state.service.ts:258:6:
+      258 │       this.http.post<{ booking: Booking; ledgerSeq: number }>(
+          ╵       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2322: Type 'unknown' is not assignable to type '{ booking: Booking; ledgerSeq: number; }'. [plugin angular-compiler]
+
+    src/app/services/broker-state.service.ts:264:4:
+      264 │     return res;
+          ╵     ~~~~~~
+
+
+X [ERROR] TS2345: Argument of type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Observable").Observable<{ bookingId: string; ledgerSeq: number; }>' is not assignable to parameter of type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Observable").Observable<{ bookingId: string; ledgerSeq: number; }>'.
+  Types of property 'source' are incompatible.
+    Type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Observable").Observable<any> | undefined' is not assignable to type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Observable").Observable<any> | undefined'. [plugin angular-compiler]
+
+    src/app/services/broker-state.service.ts:271:6:
+      271 │       this.http.delete<{ bookingId: string; ledgerSeq: number }>(
+          ╵       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2322: Type 'unknown' is not assignable to type '{ bookingId: string; ledgerSeq: number; }'. [plugin angular-compiler]
+
+    src/app/services/broker-state.service.ts:276:4:
+      276 │     return res;
+          ╵     ~~~~~~
+
+
+X [ERROR] TS2345: Argument of type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Observable").Observable<{ cells: import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/src/app/services/broker-state.service").Tim...' is not assignable to parameter of type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Observable").Observable<{ cells: import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/src/app/services/broker-state.serv...'.
+  Types of property 'source' are incompatible.
+    Type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Observable").Observable<any> | undefined' is not assignable to type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Observable").Observable<any> | undefined'. [plugin angular-compiler]
+
+    src/app/services/broker-state.service.ts:288:6:
+      288 │       this.http.get<{ cells: TimeCellRecord[] }>(`/api/time-cells...
+          ╵       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS18046: 'res' is of type 'unknown'. [plugin angular-compiler]
+
+    src/app/services/broker-state.service.ts:290:11:
+      290 │     return res.cells;
+          ╵            ~~~
+
+
+X [ERROR] TS2345: Argument of type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Observable").Observable<import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/packages/shared/dist/types").AuditVerifyResult>' is not assignable to parameter of type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Observable").Observable<import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/packages/shared/dist/types").AuditVerifyResult>'.
+  Types of property 'source' are incompatible.
+    Type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Observable").Observable<any> | undefined' is not assignable to type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Observable").Observable<any> | undefined'. [plugin angular-compiler]
+
+    src/app/services/broker-state.service.ts:295:6:
+      295 │       this.http.get<AuditVerifyResult>('/api/audit/verify')
+          ╵       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2345: Argument of type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Observable").Observable<{ tamperedSeq: number; }>' is not assignable to parameter of type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Observable").Observable<{ tamperedSeq: number; }>'.
+  Types of property 'source' are incompatible.
+    Type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Observable").Observable<any> | undefined' is not assignable to type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Observable").Observable<any> | undefined'. [plugin angular-compiler]
+
+    src/app/services/broker-state.service.ts:301:6:
+      301 │       this.http.post<{ tamperedSeq: number }>('/api/audit/tamper-...
+          ╵       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2322: Type 'unknown' is not assignable to type '{ tamperedSeq: number; }'. [plugin angular-compiler]
+
+    src/app/services/broker-state.service.ts:304:4:
+      304 │     return res;
+          ╵     ~~~~~~
+
+
+X [ERROR] TS2345: Argument of type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Observable").Observable<{ bookingsCreated: number; ledgerSeq: number; }>' is not assignable to parameter of type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Observable").Observable<{ bookingsCreated: number; ledgerSeq: number; }>'.
+  Types of property 'source' are incompatible.
+    Type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/node_modules/rxjs/dist/types/internal/Observable").Observable<any> | undefined' is not assignable to type 'import("C:/Users/Brain inventory/Documents/My personal project/Operating Theatre project angular/frontend/node_modules/rxjs/dist/types/internal/Observable").Observable<any> | undefined'. [plugin angular-compiler]
+
+    src/app/services/broker-state.service.ts:309:6:
+      309 │       this.http.post<{ bookingsCreated: number; ledgerSeq: number...
+          ╵       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] TS2322: Type 'unknown' is not assignable to type '{ bookingsCreated: number; ledgerSeq: number; }'. [plugin angular-compiler]
+
+    src/app/services/broker-state.service.ts:315:4:
+      315 │     return res;
+          ╵     ~~~~~~
+
+
+npm error Lifecycle script `build` failed with error:
+npm error code 1
+npm error path C:\Users\Brain inventory\Documents\My personal project\Operating Theatre project angular\frontend
+npm error workspace frontend@1.0.0
+npm error location C:\Users\Brain inventory\Documents\My personal project\Operating Theatre project angular\frontend
+npm error command failed
+npm error command C:\WINDOWS\system32\cmd.exe /d /s /c ng build
+PS C:\Users\Brain inventory\Documents\My personal project\Operating Theatre project angular> 
